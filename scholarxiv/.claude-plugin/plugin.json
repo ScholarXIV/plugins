@@ -1,0 +1,23 @@
+{
+	"name": "scholarxiv",
+	"displayName": "ScholarXIV",
+	"version": "0.1.0",
+	"description": "Search, read and organize academic papers with ScholarXIV: paper search across 11 sources, full text, Semantic Scholar lookups, collections and research chat.",
+	"author": {
+		"name": "ScholarXIV",
+		"url": "https://scholarxiv.com"
+	},
+	"homepage": "https://scholarxiv.com/developers/docs/mcp",
+	"repository": "https://github.com/ScholarXIV/plugins",
+	"license": "MIT",
+	"keywords": ["research", "papers", "arxiv", "pubmed", "literature-review", "citations", "mcp"],
+	"userConfig": {
+		"api_key": {
+			"type": "string",
+			"title": "ScholarXIV API key",
+			"description": "Your ScholarXIV API key (starts with sxv_). Create one at https://scholarxiv.com/developers/dashboard/apikeys. Leave empty to only browse the tool list.",
+			"sensitive": true,
+			"required": false
+		}
+	}
+}

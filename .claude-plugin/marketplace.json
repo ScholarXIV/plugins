@@ -1,0 +1,21 @@
+{
+	"name": "scholarxiv",
+	"owner": {
+		"name": "ScholarXIV",
+		"url": "https://scholarxiv.com"
+	},
+	"metadata": {
+		"description": "Official ScholarXIV plugins: search 3M+ research papers across arXiv, PubMed, OpenAlex and more, read full text, and manage collections from your coding agent.",
+		"version": "0.1.0"
+	},
+	"plugins": [
+		{
+			"name": "scholarxiv",
+			"source": "./scholarxiv",
+			"description": "Search, read and organize academic papers with ScholarXIV: paper search across 11 sources, full text, Semantic Scholar lookups, collections and research chat.",
+			"version": "0.1.0",
+			"category": "research",
+			"keywords": ["research", "papers", "arxiv", "pubmed", "literature-review", "citations", "mcp"]
+		}
+	]
+}

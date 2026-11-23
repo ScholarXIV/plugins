@@ -1,0 +1,20 @@
+{
+	"name": "scholarxiv",
+	"interface": {
+		"displayName": "ScholarXIV"
+	},
+	"plugins": [
+		{
+			"name": "scholarxiv",
+			"source": {
+				"source": "local",
+				"path": "./scholarxiv"
+			},
+			"policy": {
+				"installation": "AVAILABLE",
+				"authentication": "ON_INSTALL"
+			},
+			"category": "Research"
+		}
+	]
+}
