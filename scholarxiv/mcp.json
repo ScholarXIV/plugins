@@ -3,12 +3,21 @@
 	"mcpServers": {
 		"scholarxiv": {
 			"type": "streamable-http",
-			"url": "https://www.scholarxiv.com/api/mcp",
+			"url": "https://www.scholarxiv.com/api/mcp/connect",
 			"extensions": {
 				"com.openai": {
 					"auth": {
-						"type": "api_key",
-						"headerScheme": "bearer"
+						"type": "oauth",
+						"authorizationUrl": "https://www.scholarxiv.com/oauth/authorize",
+						"tokenUrl": "https://www.scholarxiv.com/api/oauth/token",
+						"registrationUrl": "https://www.scholarxiv.com/api/oauth/register",
+						"resource": "https://www.scholarxiv.com/api/mcp/connect",
+						"defaultScopes": [
+							"mcp"
+						],
+						"client": {
+							"mode": "dcr"
+						}
 					}
 				}
 			}

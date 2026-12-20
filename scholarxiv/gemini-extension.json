@@ -1,22 +1,11 @@
 {
 	"name": "scholarxiv",
-	"version": "0.1.0",
-	"description": "Search, read and organize academic papers with ScholarXIV: paper search across 11 sources, full text, Semantic Scholar lookups, collections and research chat.",
+	"version": "1.0.0",
+	"description": "Research with ScholarXIV: search arXiv and 10 more indexes, read full text, cite, keep collections, run the research agent, write LaTeX papers and post them to the Journal, run code in sandboxes and fine-tune models.",
 	"contextFileName": "GEMINI.md",
 	"mcpServers": {
 		"scholarxiv": {
-			"httpUrl": "https://www.scholarxiv.com/api/mcp",
-			"headers": {
-				"Authorization": "Bearer ${SCHOLARXIV_API_KEY}"
-			}
+			"httpUrl": "https://www.scholarxiv.com/api/mcp/connect"
 		}
-	},
-	"settings": [
-		{
-			"name": "ScholarXIV API key",
-			"description": "Your ScholarXIV API key (starts with sxv_). Create one at https://scholarxiv.com/developers/dashboard/apikeys.",
-			"envVar": "SCHOLARXIV_API_KEY",
-			"sensitive": true
-		}
-	]
+	}
 }

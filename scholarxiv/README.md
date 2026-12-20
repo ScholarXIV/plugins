@@ -1,27 +1,36 @@
 # ScholarXIV plugin
 
-Search, read and organize academic papers from your AI agent. The plugin connects to the ScholarXIV MCP server and adds skills that teach the agent how to use it well.
+Research from your AI agent: find, read and cite papers, ask a research agent, write a LaTeX paper and post it to the ScholarXIV Journal, and run the experiments behind it. The plugin connects your agent to the ScholarXIV MCP server and adds skills that teach it to use the server well.
 
 ## What it does
 
-- **Find papers** across the ScholarXIV index of 3M+ papers, or across 11 sources at once: arXiv, OpenAlex, PubMed, Europe PMC, medRxiv, bioRxiv, ChemRxiv, ClinicalTrials.gov, Semantic Scholar, Crossref and ChinaXiv.
-- **Read papers** in depth with full text, plus Semantic Scholar citation, author and venue lookups and recommendations.
-- **Organize** papers into private or shared collections, and keep bookmarks and likes in sync with your ScholarXIV account.
-- **Ask the research assistant** for a literature synthesis grounded in cited papers.
+- **Find papers** across arXiv and 10 other indexes at once: OpenAlex, Semantic Scholar, Crossref, PubMed, Europe PMC, medRxiv, bioRxiv, ChemRxiv, ChinaXiv and ClinicalTrials.gov. Check whether a claim is already in the literature.
+- **Read and cite** papers with full text, Semantic Scholar citation, author and venue lookups, and citations in BibTeX, APA, MLA, Chicago, IEEE or Harvard.
+- **Organize** papers in private or shared collections, with bookmarks and likes synced to your ScholarXIV account.
+- **Ask the research agent** for a synthesis grounded in cited papers, including deep research.
+- **Write and publish**: LaTeX manuscripts in ScholarXIV Write, compiled on the server, posted to the ScholarXIV Journal with a citable id when you choose.
+- **Run code** in private cloud sandboxes, or a cloud desktop with a browser.
+- **Train models**: LoRA fine-tuning on your Tinker account, full-parameter and RL training on your Prime Intellect account, evaluation and serving.
+- **Figures and data**: Mermaid diagrams, dataset and model publishing, transcription and the Model Router.
 
 ## Skills
 
 | Skill | Use it for |
 | --- | --- |
-| `get-started` | Connecting, API keys, plans and limits |
-| `find-papers` | Searching for papers and building reading lists |
-| `read-paper` | Summaries, methods, results and context for one paper |
+| `get-started` | Connecting, plans and limits |
+| `find-papers` | Searching for papers and checking prior work |
+| `read-paper` | Summaries, methods, results, context and citations for one paper |
+| `research-assistant` | Literature synthesis with the research agent, and managing chats |
 | `manage-collections` | Saving, sharing and managing collections |
-| `research-assistant` | Literature synthesis with ScholarXIV's research chat |
+| `write-and-publish` | LaTeX manuscripts in Write, and posting to the Journal |
+| `run-code` | Sandboxes and the cloud computer |
+| `fine-tune-models` | Fine-tuning, training, evaluation, serving and the showcase |
+| `publish-data` | Previewing and publishing datasets and models |
+| `figures-and-models` | Mermaid diagrams, transcription and the Model Router |
 
 ## Install
 
-You need a ScholarXIV API key for anything beyond listing the tools. Create one at https://scholarxiv.com/developers/dashboard/apikeys (keys start with `sxv_`).
+The plugin connects to `https://www.scholarxiv.com/api/mcp/connect`. The first time a tool runs, your agent opens a ScholarXIV sign-in and consent page: sign in, choose full or read-only access, and you're connected. No API key needed. Connected apps are listed in ScholarXIV Settings → Connectors, where you can disconnect them.
 
 **Claude Code**
 
@@ -30,32 +39,37 @@ You need a ScholarXIV API key for anything beyond listing the tools. Create one 
 /plugin install scholarxiv@scholarxiv
 ```
 
-Claude Code asks for your API key when the plugin is enabled and stores it as a sensitive setting.
-
 **Codex**
 
 ```
 codex plugin marketplace add ScholarXIV/plugins
 ```
 
-Then install ScholarXIV from the plugin directory. The key is sent as a Bearer token.
+Then install ScholarXIV from the plugin directory.
 
 **Gemini CLI**
 
 ```
-git clone https://github.com/ScholarXIV/plugins
-gemini extensions install ./plugins/scholarxiv
+gemini extensions install https://github.com/ScholarXIV/plugins --path scholarxiv
 ```
 
-Set the key with `gemini extensions config scholarxiv`.
+or clone the repository and run `gemini extensions install ./plugins/scholarxiv`.
+
+**Claude and ChatGPT apps**
+
+Add ScholarXIV from the connector directory, or add a custom connector with the URL `https://www.scholarxiv.com/api/mcp/connect`.
 
 **Any other MCP client**
 
-Add the remote server `https://www.scholarxiv.com/api/mcp` (Streamable HTTP) with the header `Authorization: Bearer sxv_...`. See https://scholarxiv.com/developers/docs/mcp/clients.
+Use `https://www.scholarxiv.com/api/mcp/connect` (Streamable HTTP) with OAuth, or `https://www.scholarxiv.com/api/mcp` with the header `Authorization: Bearer sxv_...` and an API key from https://scholarxiv.com/developers/dashboard/apikeys. See https://scholarxiv.com/developers/docs/mcp/clients.
+
+## Plans
+
+Search of arXiv, collections, the research agent, Write and the Journal work on every plan. The external indexes and Semantic Scholar lookups need Go or above; full text and the prior-work check need Plus or above; Sandboxes and Fine-tuning need a plan that includes them. See https://scholarxiv.com/pricing.
 
 ## Privacy
 
-Requests go to ScholarXIV and are handled under the ScholarXIV privacy policy: https://scholarxiv.com/privacy. Tools that change your account (collections, bookmarks, comments, chats) act as the owner of the API key.
+Requests go to ScholarXIV and are handled under the ScholarXIV privacy policy: https://scholarxiv.com/privacy. Tools that change your account (collections, bookmarks, comments, chats, papers, sandboxes, training runs) act as you. Your agent asks before posting publicly, deleting, or spending quota or credits.
 
 ## Support
 

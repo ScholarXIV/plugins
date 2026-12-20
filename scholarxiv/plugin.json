@@ -1,8 +1,8 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "scholarxiv",
-	"version": "0.1.0",
-	"description": "Search, read and organize academic papers with ScholarXIV: paper search across 11 sources, full text, Semantic Scholar lookups, collections and research chat.",
+	"version": "1.0.0",
+	"description": "Research with ScholarXIV: search arXiv and 10 more indexes, read full text, cite, keep collections, run the research agent, write LaTeX papers and post them to the Journal, run code in sandboxes and fine-tune models.",
 	"author": {
 		"name": "ScholarXIV",
 		"url": "https://scholarxiv.com"
@@ -10,25 +10,48 @@
 	"homepage": "https://scholarxiv.com/developers/docs/mcp",
 	"repository": "https://github.com/ScholarXIV/plugins",
 	"license": "MIT",
-	"keywords": ["research", "papers", "arxiv", "pubmed", "literature-review", "citations", "mcp"],
+	"keywords": [
+		"research",
+		"papers",
+		"arxiv",
+		"pubmed",
+		"literature-review",
+		"citations",
+		"latex",
+		"journal",
+		"sandboxes",
+		"fine-tuning",
+		"mcp"
+	],
 	"extensions": {
 		"com.openai": {
 			"onboardingSkill": "./skills/get-started/SKILL.md",
 			"interface": {
 				"displayName": "ScholarXIV",
-				"shortDescription": "Search and read research papers",
-				"longDescription": "ScholarXIV brings 3M+ academic papers into your agent. Search arXiv, OpenAlex, PubMed, Europe PMC, medRxiv, bioRxiv, ChemRxiv, ClinicalTrials.gov, Semantic Scholar, Crossref and ChinaXiv at once; read full text; look up citations, authors and venues on Semantic Scholar; keep papers in shared collections; and ask the ScholarXIV research assistant for a synthesis grounded in the literature.",
+				"shortDescription": "Search, read and write papers",
+				"longDescription": "ScholarXIV brings the research literature and a research workbench into ChatGPT and Codex. Search arXiv, OpenAlex, PubMed, Europe PMC, medRxiv, bioRxiv, ChemRxiv, ClinicalTrials.gov, Semantic Scholar, Crossref and ChinaXiv at once; read full text; check whether an idea is already in the literature; export citations in BibTeX and other styles; and look up authors, venues and citation counts. Keep papers in private or shared collections, and ask the ScholarXIV research agent for a synthesis grounded in cited papers. Write LaTeX manuscripts in ScholarXIV Write, compile them, and post them to the ScholarXIV Journal with a citable id when you choose to. Run code in cloud sandboxes, draw Mermaid figures, publish datasets, and fine-tune and evaluate models on your own Tinker or Prime Intellect account. Sign in with your ScholarXIV account; everything runs within your plan's limits.",
 				"developerName": "ScholarXIV",
 				"category": "Research",
-				"capabilities": ["Paper search", "Full text", "Citations", "Collections", "Research chat"],
+				"capabilities": [
+					"Paper search",
+					"Full text",
+					"Prior-work check",
+					"Citations",
+					"Collections",
+					"Research agent",
+					"LaTeX writing",
+					"Journal publishing",
+					"Sandboxes",
+					"Fine-tuning"
+				],
 				"websiteURL": "https://scholarxiv.com",
 				"supportURL": "https://scholarxiv.com/contact",
 				"privacyPolicyURL": "https://scholarxiv.com/privacy",
 				"termsOfServiceURL": "https://scholarxiv.com/terms",
 				"defaultPrompt": [
 					"Find recent papers on retrieval-augmented generation",
-					"Summarize the methods section of arXiv 1706.03762",
-					"Start a collection of papers on protein structure prediction"
+					"Has anyone already shown that sparse attention scales linearly?",
+					"Draft a LaTeX paper from my notes and compile it"
 				],
 				"composerIcon": "./assets/icon.png",
 				"logo": "./assets/logo.png"

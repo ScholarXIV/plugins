@@ -2,10 +2,7 @@
 	"mcpServers": {
 		"scholarxiv": {
 			"type": "http",
-			"url": "https://www.scholarxiv.com/api/mcp",
-			"headers": {
-				"Authorization": "Bearer ${user_config.api_key}"
-			}
+			"url": "https://www.scholarxiv.com/api/mcp/connect"
 		}
 	}
 }
